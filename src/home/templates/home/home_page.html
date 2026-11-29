@@ -148,7 +148,15 @@
                     {% for pin in sketch_map.pins %}
                     <radialGradient id="wash{{ forloop.counter }}"><stop offset="0" stop-color="{{ pin.colour }}" stop-opacity=".55"/><stop offset="1" stop-color="{{ pin.colour }}" stop-opacity="0"/></radialGradient>
                     {% endfor %}
+                    <filter id="map-wobble" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
                 </defs>
+                <g class="map-land" filter="url(#map-wobble)">
+                    {% for d in sketch_map.land %}<path d="{{ d }}"/>{% endfor %}
+                    {% for d in sketch_map.water %}<path class="map-water" d="{{ d }}"/>{% endfor %}
+                </g>
+                <g class="map-land map-land--echo" filter="url(#map-wobble)" transform="translate(3 2)">
+                    {% for d in sketch_map.land %}<path d="{{ d }}"/>{% endfor %}
+                </g>
                 <g class="map-grid">
                     {% for i in "123456789" %}<line x1="{% widthratio forloop.counter 10 sketch_map.width %}" y1="0" x2="{% widthratio forloop.counter 10 sketch_map.width %}" y2="{{ sketch_map.height }}"/>{% endfor %}
                     {% for i in "1234" %}<line x1="0" y1="{% widthratio forloop.counter 5 sketch_map.height %}" x2="{{ sketch_map.width }}" y2="{% widthratio forloop.counter 5 sketch_map.height %}"/>{% endfor %}

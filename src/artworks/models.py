@@ -520,14 +520,22 @@ class ArtworkPage(Page):
             {"t": t, "text": t.text_for(language)}
             for t in Testimonial.objects.filter(published=True, artwork__translation_key=self.translation_key)[:3]
         ]
-        context["related_artworks"] = list(
-            ArtworkPage.objects.live()
-            .public()
-            .filter(locale=self.locale, category=self.category)
-            .exclude(pk=self.pk)
-            .order_by("-first_published_at")[:3]
-        )
+        context["related_artworks"] = self.related_artworks()
         return context
+
+    def related_artworks(self, count=3):
+        """Same topic first, then same place, then her newest work, so the row is never half empty."""
+        others = ArtworkPage.objects.live().public().filter(locale=self.locale).exclude(pk=self.pk)
+        picks = list(others.filter(category=self.category).order_by("-first_published_at")[:count])
+        fillers = []
+        if self.place:
+            fillers.append(others.filter(place=self.place).order_by("-first_published_at"))
+        fillers.append(others.order_by("-first_published_at"))
+        for queryset in fillers:
+            if len(picks) >= count:
+                break
+            picks += list(queryset.exclude(pk__in=[p.pk for p in picks])[: count - len(picks)])
+        return picks
 
 
 class Offer(Orderable):

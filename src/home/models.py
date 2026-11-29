@@ -177,7 +177,7 @@ class HomePage(Page):
         """Pins for the 'where the sketchbook has been' map (None when fewer than two places are known)."""
         from urllib.parse import quote
 
-        from artworks.places import layout, locate
+        from artworks.places import locate, outline_paths, projector
 
         places = {}
         for art in artworks.exclude(place="").order_by("year", "first_published_at"):
@@ -195,20 +195,27 @@ class HomePage(Page):
         if len(pins) < 2:
             return None
         width, height = 1000.0, 560.0
-        for pin, (x, y) in zip(pins, layout([p["coords"] for p in pins], width, height)):
+        project = projector([p["coords"] for p in pins], width, height)
+        for pin in pins:
+            x, y = project(*pin["coords"])
             pin["x"], pin["y"] = round(x, 1), round(y, 1)
             pin["left"], pin["top"] = round(x / width * 100, 2), round(y / height * 100, 2)
             pin["colour"] = pin["colour"] or "#c4553b"
             if gallery_page:
                 pin["url"] = f"{gallery_page.url}?place={quote(pin['place'])}"
+            # labels near the right edge read leftwards so they never run off the sheet
+            pin["edge"] = x > width * 0.82
         # keep neighbouring labels from covering each other: flip one of them to the left
         for i, pin in enumerate(pins):
             pin["flip"] = any(
                 abs(pin["x"] - other["x"]) < 120 and abs(pin["y"] - other["y"]) < 28 and not other["flip"]
                 for other in pins[:i]
-            )
+            ) or pin["edge"]
+        land, water = outline_paths(project, width, height)
         return {
             "pins": pins,
+            "land": land,
+            "water": water,
             "width": int(width),
             "height": int(height),
         }

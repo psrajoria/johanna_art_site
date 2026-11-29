@@ -933,7 +933,7 @@ msgid "Sold out"
 msgstr "Ausverkauft"
 
 msgid "Someone asked to reset the password for your account on Johanna Lackner's site. If that was you, use this link to choose a new one:"
-msgstr "Jemand hat darum gebeten, das Passwort für dein Konto auf Johanna Ls Seite zurückzusetzen. Wenn du das warst, wähle über diesen Link ein neues:"
+msgstr "Jemand hat darum gebeten, das Passwort für dein Konto auf Johanna Lackners Seite zurückzusetzen. Wenn du das warst, wähle über diesen Link ein neues:"
 
 msgid "Something about the request did not look right. Please go back and try again."
 msgstr "Etwas an der Anfrage stimmte nicht. Bitte geh zurück und versuche es noch einmal."

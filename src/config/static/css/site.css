@@ -2772,6 +2772,26 @@ select.form-input {
   width: 100%;
   height: 100%;
 }
+/* the sea is a faint cobalt wash, the land warm paper with a pencil coastline */
+.sketch-map {
+  --map-sea: color-mix(in srgb, var(--c-cobalt) 9%, var(--c-card));
+  --map-land: color-mix(in srgb, var(--c-paper-3) 94%, var(--c-ink));
+  background: var(--map-sea);
+}
+.map-land path {
+  fill: var(--map-land);
+  stroke: color-mix(in srgb, var(--c-ink-3) 75%, transparent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.map-land .map-water {
+  fill: var(--map-sea);
+}
+.map-land--echo path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--c-ink-3) 30%, transparent);
+  stroke-width: 1;
+}
 .map-grid line {
   stroke: var(--c-line);
   stroke-width: 1;
@@ -3392,24 +3412,27 @@ html[data-theme="dark"] .mode-toggle .i-moon {
   background: color-mix(in srgb, var(--tone, var(--c-paper-3)) 55%, var(--c-paper-3));
 }
 
+/* the painting's colours as a little row of overlapping paint drops; they spread apart on hover */
 .dots {
   display: flex;
-  gap: 5px;
-  margin-bottom: 0.45rem;
+  margin: 0.45rem 0 0.55rem;
+  padding-left: 4px;
 }
 .dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  margin-left: -4px;
+  border-radius: 50% 46% 54% 48%;
   background: var(--c);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
-  transform: scale(0.6);
-  opacity: 0.6;
-  transition: transform 0.35s var(--ease), opacity 0.35s;
+  box-shadow: 0 0 0 2px var(--c-paper);
+  transition: margin 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.section--tint .dots i {
+  box-shadow: 0 0 0 2px var(--c-paper-2);
 }
 .art-card:hover .dots i {
-  transform: scale(1);
-  opacity: 1;
+  margin-left: 2px;
+  transform: scale(1.08);
 }
 .art-card:hover .dots i:nth-child(2) { transition-delay: 40ms; }
 .art-card:hover .dots i:nth-child(3) { transition-delay: 80ms; }
