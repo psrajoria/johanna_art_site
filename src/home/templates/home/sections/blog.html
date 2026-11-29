@@ -1,0 +1,23 @@
+{% load i18n wagtailcore_tags %}
+{% if latest_posts %}
+<section class="section" id="journal">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            {% trans "From the blog" as d_eyebrow %}{% trans "Notes from the desk." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+        </div>
+        <div class="post-grid" data-reveal-group>
+            {% for post in latest_posts %}
+            {% include "includes/post_card.html" with post=post %}
+            {% endfor %}
+        </div>
+        {% if blog_page %}
+        <p class="btn-row" style="justify-content:center">
+            {% trans "Read more" as d_button %}
+            <a class="btn btn--ghost" href="{% pageurl blog_page %}">{{ value.button_label|default:d_button }} <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+        {% endif %}
+    </div>
+</section>
+{% endif %}

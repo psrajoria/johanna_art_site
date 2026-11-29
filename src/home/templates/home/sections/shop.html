@@ -1,0 +1,31 @@
+{% load i18n wagtailcore_tags %}
+<section class="section" id="shop">
+    <div class="shell">
+        <div class="section-head section-head--center" data-reveal>
+            {% trans "Shop" as d_eyebrow %}{% trans "Take a piece home." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+            <div class="lede rich-text" style="margin-inline:auto">{% if value.text %}{{ value.text }}{% else %}<p>{% trans "Original paintings, fine-art prints in several sizes, and digital downloads you can print yourself." %}</p>{% endif %}</div>
+        </div>
+
+        {% if gallery_page and value.show_tiles %}
+        <div class="shop-strip" data-reveal-group>
+            <a class="shop-tile shop-tile--1" href="{% pageurl gallery_page %}?buy=original" data-reveal>
+                <span class="hand">{% trans "one of a kind" %}</span>
+                <h3>{% trans "Original paintings" %}</h3>
+                <p>{% trans "The real paper, the real pigment — signed and shipped carefully." %}</p>
+            </a>
+            <a class="shop-tile shop-tile--2" href="{% pageurl gallery_page %}?buy=print" data-reveal>
+                <span class="hand">{% trans "for every wall" %}</span>
+                <h3>{% trans "Fine-art prints" %}</h3>
+                <p>{% trans "Museum-quality paper in several sizes, or ask for your own size." %}</p>
+            </a>
+            <a class="shop-tile shop-tile--3" href="{% pageurl gallery_page %}?buy=digital" data-reveal>
+                <span class="hand">{% trans "instantly yours" %}</span>
+                <h3>{% trans "Digital downloads" %}</h3>
+                <p>{% trans "High-resolution files to print at home or at your local print shop." %}</p>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>

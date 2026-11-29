@@ -1,0 +1,17 @@
+{% load i18n site_tags %}
+{% if latest_artworks %}
+<section class="section section--tint" id="latest">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            {% trans "Latest from the sketchbook" as d_eyebrow %}{% trans "Recently added layers." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+        </div>
+        <div class="art-grid" data-reveal-group>
+            {% for artwork in latest_artworks|first_n:value.how_many %}
+            {% include "includes/artwork_card.html" with artwork=artwork %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

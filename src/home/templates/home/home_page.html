@@ -1,176 +1,91 @@
 {% extends "base.html" %}
-{% load static wagtailcore_tags wagtailimages_tags %}
+{% load i18n wagtailcore_tags wagtailimages_tags site_tags %}
 
-{% block title %}Johanna L | Just Keep Layering{% endblock %}
+{% block title %}{{ settings.home.SiteSettings.site_name }} — {{ settings.home.SiteSettings|localized:"tagline" }}{% endblock %}
+
+{% block share_image %}
+{% if hero_artwork and hero_artwork.main_image %}
+{% image hero_artwork.main_image fill-1200x630 as share_img %}
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ share_img.url }}" />
+{% else %}{{ block.super }}{% endif %}
+{% endblock %}
 
 {% block content %}
 
 <section class="hero">
-    <div class="site-shell hero-grid">
-        <div>
-            <div class="eyebrow">
-                {{ page.hero_eyebrow }}
-            </div>
+    <div class="blobs" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+    </div>
 
-            <h1 class="hero-title">
-                {{ page.hero_title }} <span>{{ page.hero_highlight }}</span>
+    <div class="shell hero-grid">
+        <div>
+            <div class="eyebrow">{{ page.hero_eyebrow }}</div>
+
+            <h1 class="display" data-rise>
+                {{ page.hero_title }}
+                <span class="brush">{{ page.hero_highlight }}
+                    <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C70 4 140 20 220 9S340 14 396 6" /></svg>
+                </span>
             </h1>
 
-            <div class="hero-text">
-                {{ page.hero_text|richtext }}
-            </div>
+            <div class="hero-text rich-text">{{ page.hero_text|richtext }}</div>
 
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="/gallery/">View gallery</a>
-                <a class="btn btn-secondary" href="/contact/inquiry/?type=commission">Commission a memory</a>
+            <div class="btn-row">
+                {% if gallery_page %}
+                <a class="btn" href="{% pageurl gallery_page %}">{% if page.hero_button_label %}{{ page.hero_button_label }}{% else %}{% trans "Explore the gallery" %}{% endif %} <span class="arrow" aria-hidden="true">→</span></a>
+                {% endif %}
+                <a class="btn btn--ghost" href="{% url 'contact:inquiry' %}?type=commission">{% if page.hero_button2_label %}{{ page.hero_button2_label }}{% else %}{% trans "Commission a memory" %}{% endif %}</a>
             </div>
         </div>
 
-        <div class="paper-card hero-art-card">
-            {% if hero_artwork and hero_artwork.main_image %}
-            <a href="{% pageurl hero_artwork %}" class="hero-art-link">
-                <div class="hero-art-inner hero-art-photo">
-                    {% image hero_artwork.main_image fill-720x900 as hero_img %}
-                    <img src="{{ hero_img.url }}" alt="{{ hero_artwork.title }}">
+        <div class="hero-art">
+            <div class="hero-sheet hero-sheet--a" aria-hidden="true"></div>
+            <div class="hero-sheet hero-sheet--b" aria-hidden="true"></div>
+
+            {% if page.hero_image %}
+            <div class="hero-card">
+                <span class="tape" aria-hidden="true"></span>
+                <div class="frame-inner">
+                    {% image page.hero_image fill-760x950 format-webp as hero_img %}
+                    <img src="{{ hero_img.url }}" width="{{ hero_img.width }}" height="{{ hero_img.height }}" alt="{{ page.hero_image.title }}" fetchpriority="high" decoding="async">
                 </div>
-                <div class="caption-note">
+            </div>
+            {% elif hero_artwork and hero_artwork.main_image %}
+            <a class="hero-card" href="{% pageurl hero_artwork %}">
+                <span class="tape" aria-hidden="true"></span>
+                <div class="frame-inner">
+                    {% image hero_artwork.main_image fill-760x950 format-webp as hero_img %}
+                    <img src="{{ hero_img.url }}" width="{{ hero_img.width }}" height="{{ hero_img.height }}" alt="{{ hero_artwork.title }}" fetchpriority="high" decoding="async">
+                </div>
+                <div class="hero-caption">
                     <span>{{ hero_artwork.title }}</span>
-                    <span>{{ hero_artwork.location_display|default:"just keep layering" }}</span>
+                    <span>{{ hero_artwork.location_display }}</span>
                 </div>
             </a>
             {% else %}
-            <div class="hero-art-inner">
-                <div class="sketch-mark" aria-hidden="true"></div>
-            </div>
-            <div class="caption-note">
-                <span>sketchbook study</span>
-                <span>just keep layering</span>
+            <div class="hero-card">
+                <span class="tape" aria-hidden="true"></span>
+                <div class="frame-inner"><div class="sketch-mark"></div></div>
+                <div class="hero-caption"><span>{% trans "sketchbook study" %}</span><span>{{ settings.home.SiteSettings|localized:"tagline" }}</span></div>
             </div>
             {% endif %}
         </div>
     </div>
 </section>
 
-<section class="section" id="featured">
-    <div class="site-shell">
-        <div class="section-heading">
-            <div class="eyebrow">Featured works</div>
-            <h2 class="section-title">{{ page.featured_title }}</h2>
-            <div class="section-text">
-                {{ page.featured_text|richtext }}
-            </div>
-        </div>
-
-        {% if featured_artworks %}
-        <div class="home-artwork-grid">
-            {% for artwork in featured_artworks %}
-            <article class="art-card paper-card">
-                <a href="{% pageurl artwork %}">
-                    <div class="art-image-wrap">
-                        {% image artwork.main_image fill-620x760 as art_img %}
-                        <img src="{{ art_img.url }}" alt="{{ artwork.title }}">
-                    </div>
-
-                    <div class="art-card-body">
-                        <div class="art-card-meta">
-                            <span>{{ artwork.get_category_display }}</span>
-                            <span class="status-pill status-{{ artwork.status }}">
-                                {{ artwork.get_status_display }}
-                            </span>
-                        </div>
-
-                        <h2>{{ artwork.title }}</h2>
-
-                        {% if artwork.location_display %}
-                        <p class="art-location">{{ artwork.location_display }}</p>
-                        {% endif %}
-
-                        {% if artwork.short_description %}
-                        <p>{{ artwork.short_description }}</p>
-                        {% endif %}
-                    </div>
-                </a>
-            </article>
-            {% endfor %}
-        </div>
-        {% else %}
-        <div class="home-empty paper-card">
-            <h3>No featured artworks yet.</h3>
-            <p>
-                In Wagtail admin, open an Artwork page and turn on
-                <strong>Featured</strong>. Then it will appear here.
-            </p>
-        </div>
-        {% endif %}
+{% if places and page.show_places_strip %}
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        {% for place in places %}<span>{{ place }}</span>{% endfor %}
+        {% for place in places %}<span>{{ place }}</span>{% endfor %}
     </div>
-</section>
-
-<section class="section" id="process">
-    <div class="site-shell philosophy">
-        <div class="paper-card philosophy-quote">
-            <p>Just keep layering.</p>
-        </div>
-
-        <div class="paper-card philosophy-text">
-            <div class="small-label">Process</div>
-            <h2 class="section-title">{{ page.process_title }}</h2>
-            <div>
-                {{ page.process_text|richtext }}
-            </div>
-        </div>
-    </div>
-</section>
-
-{% if latest_artworks %}
-<section class="section" id="latest">
-    <div class="site-shell">
-        <div class="section-heading">
-            <div class="eyebrow">Latest from the sketchbook</div>
-            <h2 class="section-title">Recently added layers.</h2>
-            <p class="section-text">
-                New sketches, finished pieces, and small studies from the growing gallery.
-            </p>
-        </div>
-
-        <div class="latest-strip">
-            {% for artwork in latest_artworks %}
-            <a class="latest-card paper-card" href="{% pageurl artwork %}">
-                {% if artwork.main_image %}
-                {% image artwork.main_image fill-420x420 as latest_img %}
-                <img src="{{ latest_img.url }}" alt="{{ artwork.title }}">
-                {% endif %}
-                <span>{{ artwork.title }}</span>
-            </a>
-            {% endfor %}
-        </div>
-    </div>
-</section>
+</div>
 {% endif %}
 
-<section class="section" id="commissions">
-    <div class="site-shell commission-panel paper-card">
-        <div>
-            <div class="eyebrow">Commissions</div>
-            <h2 class="section-title">{{ page.commission_title }}</h2>
-            <div class="section-text">
-                {{ page.commission_text|richtext }}
-            </div>
-        </div>
-
-        <a class="btn btn-primary" href="/contact/inquiry/?type=commission">Request a commission</a>
-    </div>
-</section>
-
-<section class="section" id="contact">
-    <div class="site-shell">
-        <div class="section-heading">
-            <div class="eyebrow">Contact</div>
-            <h2 class="section-title">For now, send a message through Instagram.</h2>
-            <p class="section-text">
-                In the next phase, we will add a real contact and commission request form.
-            </p>
-        </div>
-    </div>
-</section>
+{% for block in page.sections %}
+{% with value=block.value %}{% include "home/sections/"|add:block.block_type|add:".html" %}{% endwith %}
+{% endfor %}
 
 {% endblock %}

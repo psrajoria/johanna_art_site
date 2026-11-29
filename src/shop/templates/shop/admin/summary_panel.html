@@ -1,0 +1,30 @@
+<section class="jl-welcome jl-shop" aria-label="Shop overview">
+  <h2 class="jl-heading" style="margin-top:0">Your shop at a glance</h2>
+
+  {% for warning in warnings %}
+  <p class="jl-warning">
+    <span aria-hidden="true">⚠️</span> {{ warning.text }} <a href="{{ warning.link }}"><strong>{{ warning.action }}</strong></a>
+  </p>
+  {% endfor %}
+
+  <div class="jl-cards">
+    {% for card in cards %}
+    <a class="jl-card{% if card.count %} jl-card--busy{% endif %}" href="{{ card.url }}">
+      <span class="jl-card-count">{{ card.count }}</span>
+      <span class="jl-card-label">{{ card.label }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <p class="jl-note"><strong>This month:</strong> €{{ month_total }} from {{ month_count }} paid order{{ month_count|pluralize }}.
+     <strong>All time:</strong> {{ items_sold }} item{{ items_sold|pluralize }} sold.</p>
+
+  {% if low_stock %}
+  <p class="jl-note"><strong>Running low:</strong></p>
+  <ul class="jl-note">
+    {% for offer in low_stock %}
+    <li>{{ offer.artwork.title }} — {{ offer.short_label }}: {% if offer.stock == 0 %}<strong>sold out</strong>{% else %}{{ offer.stock }} left{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>

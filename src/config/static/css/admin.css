@@ -1,0 +1,182 @@
+/* Johanna's studio: the admin in her colours (terracotta accent), plus the welcome panel.
+   Uses Wagtail's own colour variables so light and dark admin themes both work. */
+
+:root {
+  /* sidebar and headings: warm ink brown instead of Wagtail purple */
+  --w-color-primary-hue: 20;
+  --w-color-primary-saturation: 22%;
+  --w-color-primary-lightness: 17%;
+  /* buttons and links: terracotta */
+  --w-color-secondary-hue: 11;
+  --w-color-secondary-saturation: 55%;
+  --w-color-secondary-lightness: 38%;
+}
+
+.jl-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.jl-logo-word {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--w-color-text-context);
+}
+
+.jl-welcome {
+  margin-bottom: 2.5rem;
+}
+.jl-heading {
+  margin: 2rem 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.jl-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.jl-status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--w-color-border-furniture);
+  border-radius: 10px;
+  background: var(--w-color-surface-page);
+  color: var(--w-color-text-context);
+  text-decoration: none;
+}
+.jl-status-item:hover,
+.jl-status-item:focus-visible {
+  border-color: var(--w-color-secondary);
+}
+.jl-status-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--w-color-text-meta);
+}
+.jl-status-value {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.jl-status-value i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--w-color-text-meta);
+}
+.jl-status--ok .jl-status-value i {
+  background: var(--w-color-positive-100);
+}
+.jl-status--warn .jl-status-value i {
+  background: var(--w-color-warning-100);
+}
+.jl-status--warn {
+  border-color: var(--w-color-warning-100);
+}
+.jl-status-value:not(:has(i)) {
+  padding-left: 0;
+}
+.jl-status-action {
+  font-size: 0.85rem;
+  color: var(--w-color-text-link-default);
+}
+
+.jl-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+.jl-action {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--w-color-border-furniture);
+  border-radius: 10px;
+  background: var(--w-color-surface-page);
+  color: var(--w-color-text-context);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.jl-action:hover,
+.jl-action:focus-visible {
+  border-color: var(--w-color-secondary);
+  transform: translateY(-1px);
+}
+.jl-action strong {
+  display: block;
+  font-size: 0.95rem;
+}
+.jl-action small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--w-color-text-meta);
+}
+.jl-action-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--w-color-secondary-50);
+  color: var(--w-color-secondary);
+}
+.jl-action-icon .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* "Your shop at a glance" */
+.jl-warning {
+  margin: 0 0 0.6rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--w-color-warning-100);
+  border-radius: 8px;
+  background: var(--w-color-warning-50);
+  color: var(--w-color-text-context);
+}
+.jl-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 0.4rem 0 1rem;
+}
+.jl-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--w-color-border-furniture);
+  border-radius: 10px;
+  background: var(--w-color-surface-page);
+  color: var(--w-color-text-context);
+  text-decoration: none;
+}
+.jl-card--busy {
+  border-color: var(--w-color-secondary-100);
+  background: var(--w-color-secondary-50);
+}
+.jl-card:hover,
+.jl-card:focus-visible {
+  border-color: var(--w-color-secondary);
+}
+.jl-card-count {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.jl-card-label {
+  color: var(--w-color-text-meta);
+}
+.jl-note {
+  margin: 0.4rem 0;
+}
