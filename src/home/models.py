@@ -1,12 +1,19 @@
 from django.db import models
 
 from modelcluster.fields import ParentalKey
-from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel
+from wagtail.admin.panels import (
+    FieldPanel,
+    FieldRowPanel,
+    InlinePanel,
+    MultiFieldPanel,
+    ObjectList,
+    TabbedInterface,
+)
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Orderable, Page
 
-from .blocks import page_blocks
+from .blocks import DEFAULT_SECTIONS, homepage_sections, page_blocks
 
 
 class HomePage(Page):
@@ -54,69 +61,30 @@ class HomePage(Page):
         ),
     )
 
-    featured_title = models.CharField(
-        max_length=160,
-        blank=True,
-        default="A sketchbook of places.",
+    hero_button_label = models.CharField(
+        "First button text", max_length=60, blank=True,
+        help_text="Leave empty for 'Explore the gallery'. It opens the gallery.",
+    )
+    hero_button2_label = models.CharField(
+        "Second button text", max_length=60, blank=True,
+        help_text="Leave empty for 'Commission a memory'. It opens the commission form.",
+    )
+    show_places_strip = models.BooleanField(
+        "Show the moving strip of places",
+        default=True,
+        help_text="The line of place names under the hero, taken from your artworks.",
     )
 
-    featured_text = RichTextField(
+    sections = StreamField(
+        homepage_sections(),
         blank=True,
-        default=(
-            "A growing collection of travel sketches, architecture, landscapes, "
-            "and process studies — each artwork with its own place, memory, and story."
-        ),
-    )
-
-    process_title = models.CharField(
-        max_length=160,
-        blank=True,
-        default="Soft layers, slow looking.",
-    )
-
-    process_text = RichTextField(
-        blank=True,
-        default=(
-            "Watercolour is built in layers: light washes, pencil marks, "
-            "small corrections, and the decision to keep going even when a piece "
-            "is not perfect."
-        ),
-    )
-
-    process_image = models.ForeignKey(
-        "wagtailimages.Image",
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        help_text="Optional photo of Johanna at work, her desk or her sketchbook.",
-    )
-
-    shop_title = models.CharField(
-        max_length=160,
-        blank=True,
-        default="Take a piece home.",
-    )
-
-    shop_text = RichTextField(
-        blank=True,
-        default=(
-            "Original paintings, fine-art prints in several sizes, and digital "
-            "downloads you can print yourself."
-        ),
-    )
-
-    commission_title = models.CharField(
-        max_length=160,
-        blank=True,
-        default="Turn a place into a watercolour memory.",
-    )
-
-    commission_text = RichTextField(
-        blank=True,
-        default=(
-            "Request a custom painting from a travel photo, favourite street, "
-            "house, facade, landscape, or meaningful place."
+        default=DEFAULT_SECTIONS,
+        block_counts={name: {"max_num": 1} for name, _ in DEFAULT_SECTIONS},
+        collapsed=True,
+        help_text=(
+            "Everything below the hero. Click a section to open it, drag the dots to change the order, "
+            "use the bin to hide one, or press + to add your own section with text, photos or a video. "
+            "Fields left empty show the standard text, already translated on the German page."
         ),
     )
 
@@ -128,38 +96,14 @@ class HomePage(Page):
                 FieldPanel("hero_highlight"),
                 FieldPanel("hero_text"),
                 FieldPanel("hero_image"),
+                FieldRowPanel([FieldPanel("hero_button_label"), FieldPanel("hero_button2_label")]),
+                FieldPanel("show_places_strip"),
             ],
-            heading="Hero section",
+            heading="Top of the page (hero)",
         ),
-        MultiFieldPanel(
-            [
-                FieldPanel("featured_title"),
-                FieldPanel("featured_text"),
-            ],
-            heading="Featured artworks section",
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("process_title"),
-                FieldPanel("process_text"),
-                FieldPanel("process_image"),
-            ],
-            heading="Process section",
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("shop_title"),
-                FieldPanel("shop_text"),
-            ],
-            heading="Shop section",
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("commission_title"),
-                FieldPanel("commission_text"),
-            ],
-            heading="Commission section",
-        ),
+    ]
+    sections_panels = [FieldPanel("sections")]
+    instagram_panels = [
         MultiFieldPanel(
             [
                 InlinePanel("instagram_posts", label="Instagram post", max_num=9),
@@ -172,6 +116,16 @@ class HomePage(Page):
             ),
         ),
     ]
+
+    edit_handler = TabbedInterface(
+        [
+            ObjectList(content_panels, heading="Top of page"),
+            ObjectList(sections_panels, heading="Sections"),
+            ObjectList(instagram_panels, heading="Instagram picks"),
+            ObjectList(Page.promote_panels, heading="Promote"),
+            ObjectList(Page.settings_panels, heading="Settings"),
+        ]
+    )
 
     def sketch_map(self, artworks, gallery_page):
         """Pins for the 'where the sketchbook has been' map (None when fewer than two places are known)."""
@@ -245,9 +199,9 @@ class HomePage(Page):
         artworks = ArtworkPage.objects.live().public().filter(locale=self.locale)
 
         featured_artworks = list(
-            artworks.filter(featured=True).order_by("-first_published_at")[:3]
+            artworks.filter(featured=True).order_by("-first_published_at")[:6]
         )
-        latest_artworks = list(artworks.order_by("-first_published_at")[:6])
+        latest_artworks = list(artworks.order_by("-first_published_at")[:8])
 
         hero_artwork = None
         if featured_artworks:
@@ -358,6 +312,14 @@ class StandardPage(Page):
 class SiteSettings(BaseSiteSetting):
     """Site-wide texts and links: the footer, contact details, social links."""
 
+    site_name = models.CharField(
+        "Name shown on the site", max_length=80, default="Johanna Lackner",
+        help_text="In the header, footer, browser tab and when pages are shared.",
+    )
+    footer_place = models.CharField(
+        "Place in the copyright line", max_length=80, blank=True, default="Braunschweig",
+        help_text="Shown as '© 2026 Johanna Lackner · Braunschweig'. Leave empty to hide.",
+    )
     tagline = models.CharField(max_length=160, default="Just Keep Layering")
     tagline_de = models.CharField(
         "Tagline (German)", max_length=160, blank=True, default="Just Keep Layering"
@@ -396,6 +358,63 @@ class SiteSettings(BaseSiteSetting):
     facebook_url = models.URLField(blank=True)
     youtube_url = models.URLField(blank=True)
 
+    meta_description = models.TextField(
+        "Description for Google", max_length=300, blank=True,
+        help_text=(
+            "One or two sentences shown under your site name in search results, for pages "
+            "without their own description. Leave empty for the standard text."
+        ),
+    )
+    meta_description_de = models.TextField("Description for Google (German)", max_length=300, blank=True)
+    show_newsletter_form = models.BooleanField(
+        "Show the newsletter sign-up in the footer", default=True,
+    )
+
+    # Look & feel
+    MODE_CHOICES = [("auto", "Follow the visitor's device"), ("light", "Light"), ("dark", "Dark")]
+    PALETTE_CHOICES = [
+        ("atelier", "Atelier — terracotta & ochre"),
+        ("meadow", "Meadow — greens"),
+        ("harbour", "Harbour — blues"),
+        ("blossom", "Blossom — pinks"),
+        ("dusk", "Dusk — plum & gold"),
+    ]
+    default_mode = models.CharField(
+        "Light or dark", max_length=10, choices=MODE_CHOICES, default="auto",
+        help_text="How the site looks for a new visitor.",
+    )
+    default_palette = models.CharField(
+        "Colour palette", max_length=20, choices=PALETTE_CHOICES, default="atelier",
+        help_text="Tip: open any page with ?palette=meadow (or harbour, blossom, dusk) to preview it first.",
+    )
+    visitors_can_change_look = models.BooleanField(
+        "Let visitors change the look",
+        default=True,
+        help_text="Shows the sun/moon button and the palette picker in the header. Untick to always use your choice above.",
+    )
+
+    # Announcement bar
+    STYLE_CHOICES = [("info", "Calm (paper)"), ("highlight", "Highlight (terracotta)"), ("holiday", "Holiday (sage green)")]
+    announcement_on = models.BooleanField("Show the announcement bar", default=False)
+    announcement_text = models.CharField(
+        "Message", max_length=200, blank=True,
+        help_text="E.g. 'New autumn prints are here' or 'Studio holiday until 6 January — orders ship after that.'",
+    )
+    announcement_text_de = models.CharField("Message (German)", max_length=200, blank=True)
+    announcement_link = models.CharField(
+        "Link", max_length=300, blank=True,
+        help_text="Optional. A full web address, or a path on this site such as /gallery/.",
+    )
+    announcement_link_label = models.CharField("Link text", max_length=60, blank=True, help_text="E.g. 'Have a look'.")
+    announcement_link_label_de = models.CharField("Link text (German)", max_length=60, blank=True)
+    announcement_style = models.CharField("Colour", max_length=20, choices=STYLE_CHOICES, default="info")
+    announcement_starts = models.DateTimeField(
+        "Show from", null=True, blank=True, help_text="Optional. Leave empty to show it straight away.",
+    )
+    announcement_ends = models.DateTimeField(
+        "Hide after", null=True, blank=True, help_text="Optional. It disappears by itself after this moment.",
+    )
+
     default_share_image = models.ForeignKey(
         "wagtailimages.Image",
         null=True,
@@ -414,17 +433,43 @@ class SiteSettings(BaseSiteSetting):
         ),
     )
 
-    panels = [
+    texts_panels = [
+        MultiFieldPanel(
+            [FieldPanel("site_name"), FieldPanel("tagline"), FieldPanel("tagline_de")],
+            heading="Name and tagline",
+        ),
         MultiFieldPanel(
             [
-                FieldPanel("tagline"),
-                FieldPanel("tagline_de"),
                 FieldPanel("footer_text"),
                 FieldPanel("footer_text_de"),
+                FieldPanel("footer_place"),
+                FieldPanel("show_newsletter_form"),
             ],
-            heading="Texts",
+            heading="Footer",
         ),
         FieldPanel("contact_email"),
+    ]
+    look_panels = [
+        MultiFieldPanel(
+            [FieldPanel("default_mode"), FieldPanel("default_palette"), FieldPanel("visitors_can_change_look")],
+            heading="How the site looks",
+        ),
+    ]
+    announcement_panels = [
+        MultiFieldPanel(
+            [
+                FieldPanel("announcement_on"),
+                FieldPanel("announcement_text"),
+                FieldPanel("announcement_text_de"),
+                FieldRowPanel([FieldPanel("announcement_link_label"), FieldPanel("announcement_link_label_de")]),
+                FieldPanel("announcement_link"),
+                FieldPanel("announcement_style"),
+                FieldRowPanel([FieldPanel("announcement_starts"), FieldPanel("announcement_ends")]),
+            ],
+            heading="A thin bar at the very top of every page",
+        ),
+    ]
+    social_panels = [
         MultiFieldPanel(
             [
                 FieldPanel("instagram_url"),
@@ -435,9 +480,44 @@ class SiteSettings(BaseSiteSetting):
             ],
             heading="Social links",
         ),
-        FieldPanel("default_share_image"),
-        FieldPanel("analytics_snippet"),
+        MultiFieldPanel(
+            [FieldPanel("meta_description"), FieldPanel("meta_description_de"), FieldPanel("default_share_image")],
+            heading="Google and sharing",
+        ),
     ]
+    advanced_panels = [FieldPanel("analytics_snippet")]
+
+    edit_handler = TabbedInterface(
+        [
+            ObjectList(texts_panels, heading="Name & texts"),
+            ObjectList(look_panels, heading="Look & feel"),
+            ObjectList(announcement_panels, heading="Announcement"),
+            ObjectList(social_panels, heading="Social & Google"),
+            ObjectList(advanced_panels, heading="Advanced"),
+        ]
+    )
+
+    @property
+    def announcement_live(self):
+        """True while the bar is switched on, has a message and is inside its optional dates."""
+        from django.utils import timezone
+
+        if not (self.announcement_on and (self.announcement_text or self.announcement_text_de)):
+            return False
+        now = timezone.now()
+        if self.announcement_starts and now < self.announcement_starts:
+            return False
+        if self.announcement_ends and now > self.announcement_ends:
+            return False
+        return True
+
+    @property
+    def announcement_key(self):
+        """Changes whenever the message changes, so a visitor who closed the old one sees the new one."""
+        import hashlib
+
+        text = f"{self.announcement_text}|{self.announcement_text_de}|{self.announcement_link}"
+        return hashlib.sha1(text.encode()).hexdigest()[:10]
 
     @property
     def instagram_handle(self):

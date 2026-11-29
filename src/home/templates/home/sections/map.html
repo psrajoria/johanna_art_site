@@ -1,0 +1,40 @@
+{% load i18n %}
+{% if sketch_map %}
+<section class="section" id="map">
+    <div class="shell">
+        <div class="section-head section-head--center" data-reveal>
+            {% trans "The sketchbook map" as d_eyebrow %}{% trans "Where the paintings were made." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+        </div>
+        <div class="sketch-map" data-reveal>
+            <svg viewBox="0 0 {{ sketch_map.width }} {{ sketch_map.height }}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                    {% for pin in sketch_map.pins %}
+                    <radialGradient id="wash{{ forloop.counter }}"><stop offset="0" stop-color="{{ pin.colour }}" stop-opacity=".55"/><stop offset="1" stop-color="{{ pin.colour }}" stop-opacity="0"/></radialGradient>
+                    {% endfor %}
+                    <filter id="map-wobble" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+                </defs>
+                <g class="map-land" filter="url(#map-wobble)">
+                    {% for d in sketch_map.land %}<path d="{{ d }}"/>{% endfor %}
+                    {% for d in sketch_map.water %}<path class="map-water" d="{{ d }}"/>{% endfor %}
+                </g>
+                <g class="map-land map-land--echo" filter="url(#map-wobble)" transform="translate(3 2)">
+                    {% for d in sketch_map.land %}<path d="{{ d }}"/>{% endfor %}
+                </g>
+                <g class="map-grid">
+                    {% for i in "123456789" %}<line x1="{% widthratio forloop.counter 10 sketch_map.width %}" y1="0" x2="{% widthratio forloop.counter 10 sketch_map.width %}" y2="{{ sketch_map.height }}"/>{% endfor %}
+                    {% for i in "1234" %}<line x1="0" y1="{% widthratio forloop.counter 5 sketch_map.height %}" x2="{{ sketch_map.width }}" y2="{% widthratio forloop.counter 5 sketch_map.height %}"/>{% endfor %}
+                </g>
+                {% for pin in sketch_map.pins %}<circle cx="{{ pin.x }}" cy="{{ pin.y }}" r="{% if pin.count > 2 %}96{% else %}74{% endif %}" fill="url(#wash{{ forloop.counter }})"/><circle cx="{{ pin.x|add:'22' }}" cy="{{ pin.y|add:'-14' }}" r="48" fill="url(#wash{{ forloop.counter }})" opacity=".7"/>{% endfor %}
+            </svg>
+            {% for pin in sketch_map.pins %}
+            <a class="map-pin{% if pin.flip %} map-pin--left{% endif %}" href="{{ pin.url }}" style="left:{{ pin.left }}%;top:{{ pin.top }}%;--pin:{{ pin.colour }};--i:{{ forloop.counter0 }}">
+                <span class="map-dot"></span>
+                <span class="map-label">{{ pin.place }}{% if pin.count > 1 %} <small>· {{ pin.count }}</small>{% endif %}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

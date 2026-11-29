@@ -1,0 +1,14 @@
+{% load wagtailcore_tags %}
+<section class="section home-free{% if value.tinted %} section--tint{% endif %}">
+    <div class="shell">
+        {% if value.eyebrow or value.title %}
+        <div class="section-head{% if value.centred %} section-head--center{% endif %}" data-reveal>
+            {% if value.eyebrow %}<div class="eyebrow">{{ value.eyebrow }}</div>{% endif %}
+            {% if value.title %}<h2 class="h2">{{ value.title }}</h2>{% endif %}
+        </div>
+        {% endif %}
+        <div class="prose home-free-body" data-reveal>
+            {% for block in value.body %}{% include_block block %}{% endfor %}
+        </div>
+    </div>
+</section>

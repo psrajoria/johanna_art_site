@@ -344,29 +344,6 @@ HOME_DE = {
         "weiche Landschaften, Architektur und kleine Momente, festgehalten mit "
         "Bleistift, Farbe und Übung.</p>"
     ),
-    "featured_title": "Ein Skizzenbuch voller Orte.",
-    "featured_text": (
-        "<p>Eine wachsende Sammlung von Reiseskizzen, Architektur, Landschaften "
-        "und Studien — jedes Bild mit seinem eigenen Ort, seiner Erinnerung und "
-        "Geschichte.</p>"
-    ),
-    "process_title": "Weiche Schichten, langsames Schauen.",
-    "process_text": (
-        "<p>Aquarell entsteht in Schichten: helle Lasuren, Bleistiftstriche, "
-        "kleine Korrekturen — und die Entscheidung, weiterzumachen, auch wenn "
-        "ein Bild nicht perfekt ist.</p>"
-    ),
-    "shop_title": "Nimm dir ein Stück mit nach Hause.",
-    "shop_text": (
-        "<p>Original-Gemälde, hochwertige Drucke in mehreren Größen und digitale "
-        "Downloads zum Selberdrucken.</p>"
-    ),
-    "commission_title": "Verwandle einen Ort in eine Aquarell-Erinnerung.",
-    "commission_text": (
-        "<p>Frag ein individuelles Bild an — nach einem Reisefoto, einer "
-        "Lieblingsstraße, einem Haus, einer Fassade oder einem Ort, der dir "
-        "etwas bedeutet.</p>"
-    ),
 }
 
 

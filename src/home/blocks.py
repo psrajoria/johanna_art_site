@@ -150,3 +150,141 @@ def page_blocks():
         ("price_list", PriceListBlock()),
         ("steps", StepsBlock()),
     ]
+
+
+# --- Homepage sections ----------------------------------------------------------
+# Each homepage section is a block: Johanna can drag them into any order, delete one
+# to hide it, and change every heading. Empty fields show the built-in text, already
+# translated on the German page.
+
+EMPTY = "Leave empty for the standard text."
+SHORT_TEXT = ["bold", "italic", "link"]
+
+
+class SectionBlock(blocks.StructBlock):
+    eyebrow = blocks.CharBlock(required=False, label="Small label above the heading", help_text=EMPTY)
+    title = blocks.CharBlock(required=False, label="Heading", help_text=EMPTY)
+
+
+class FeaturedSection(SectionBlock):
+    text = blocks.RichTextBlock(required=False, features=SHORT_TEXT, help_text=EMPTY)
+    how_many = blocks.ChoiceBlock(
+        choices=[("3", "3"), ("6", "6")], default="3", label="How many artworks",
+        help_text="Tick 'Featured' on an artwork to show it here. The newest featured ones come first.",
+    )
+    button_label = blocks.CharBlock(required=False, label="Button text", help_text=EMPTY)
+
+    class Meta:
+        icon = "pick"
+        label = "Featured artworks"
+        label_format = "{title}"
+
+
+class ProcessSection(SectionBlock):
+    text = blocks.RichTextBlock(required=False, features=SHORT_TEXT, help_text=EMPTY)
+    image = ImageChooserBlock(required=False, help_text="A photo of your desk, hands or paints. Without one, your tagline is shown.")
+    image_side = blocks.ChoiceBlock(choices=[("left", "Left"), ("right", "Right")], default="left", label="Photo on the")
+
+    class Meta:
+        icon = "image"
+        label = "Process (photo + text)"
+        label_format = "{title}"
+
+
+class MapSection(SectionBlock):
+    class Meta:
+        icon = "site"
+        label = "Sketchbook map"
+        label_format = "{title}"
+        help_text = "Shows a pin for every place you have painted (set 'Place' on each artwork). Needs at least two places."
+
+
+class ShopSection(SectionBlock):
+    text = blocks.RichTextBlock(required=False, features=SHORT_TEXT, help_text=EMPTY)
+    show_tiles = blocks.BooleanBlock(required=False, default=True, label="Show the three tiles (originals, prints, downloads)")
+
+    class Meta:
+        icon = "tag"
+        label = "Shop"
+        label_format = "{title}"
+
+
+class LatestSection(SectionBlock):
+    how_many = blocks.IntegerBlock(min_value=2, max_value=8, default=4, label="How many artworks")
+
+    class Meta:
+        icon = "time"
+        label = "Newest artworks"
+        label_format = "{title}"
+
+
+class KindWordsSection(SectionBlock):
+    class Meta:
+        icon = "openquote"
+        label = "Kind words (reviews)"
+        label_format = "{title}"
+        help_text = "Shows up to three published reviews from Shop, Kind words."
+
+
+class BlogSection(SectionBlock):
+    button_label = blocks.CharBlock(required=False, label="Button text", help_text=EMPTY)
+
+    class Meta:
+        icon = "doc-full"
+        label = "Latest blog posts"
+        label_format = "{title}"
+
+
+class InstagramSection(SectionBlock):
+    text = blocks.CharBlock(required=False, help_text=EMPTY)
+
+    class Meta:
+        icon = "image"
+        label = "Instagram"
+        label_format = "{title}"
+        help_text = "Pick posts on the 'Instagram picks' tab, or connect Instagram in Site settings."
+
+
+class CommissionSection(SectionBlock):
+    text = blocks.RichTextBlock(required=False, features=SHORT_TEXT, help_text=EMPTY)
+    button_label = blocks.CharBlock(required=False, label="Button text", help_text=EMPTY)
+
+    class Meta:
+        icon = "mail"
+        label = "Commissions invitation"
+        label_format = "{title}"
+
+
+class FreeSection(blocks.StructBlock):
+    eyebrow = blocks.CharBlock(required=False, label="Small label above the heading")
+    title = blocks.CharBlock(required=False, label="Heading")
+    body = blocks.StreamBlock(page_blocks(), required=False, label="Content")
+    centred = blocks.BooleanBlock(required=False, default=False, label="Centre the heading")
+    tinted = blocks.BooleanBlock(required=False, default=False, label="Soft coloured background")
+
+    class Meta:
+        icon = "pilcrow"
+        label = "Your own section (text, images, video …)"
+        label_format = "{title}"
+
+
+def homepage_sections():
+    return [
+        ("featured", FeaturedSection()),
+        ("process", ProcessSection()),
+        ("map", MapSection()),
+        ("shop", ShopSection()),
+        ("latest", LatestSection()),
+        ("kind_words", KindWordsSection()),
+        ("blog", BlogSection()),
+        ("instagram", InstagramSection()),
+        ("commissions", CommissionSection()),
+        ("free", FreeSection()),
+    ]
+
+
+# Every built-in section once, in the original order (used for new homepages).
+DEFAULT_SECTIONS = [
+    ("featured", {}), ("process", {}), ("map", {}), ("shop", {}), ("latest", {}),
+    ("kind_words", {}), ("blog", {}), ("instagram", {}), ("commissions", {}),
+]

@@ -417,4 +417,20 @@ GERMAN = {
     "United States": "USA", "Canada": "Kanada", "Australia": "Australien", "New Zealand": "Neuseeland",
     "Japan": "Japan", "India": "Indien", "Singapore": "Singapur", "United Arab Emirates": "Vereinigte Arabische Emirate",
     "European Union": "Europäische Union", "Rest of the world": "Rest der Welt",
+    # Homepage section standard texts (used when Johanna leaves a section field empty)
+    "A sketchbook of places.": "Ein Skizzenbuch voller Orte.",
+    "A growing collection of travel sketches, architecture, landscapes, and process studies — each artwork with its own place, memory, and story.":
+        "Eine wachsende Sammlung von Reiseskizzen, Architektur, Landschaften und Studien — jedes Bild mit seinem eigenen Ort, seiner Erinnerung und Geschichte.",
+    "Soft layers, slow looking.": "Weiche Schichten, langsames Schauen.",
+    "Watercolour is built in layers: light washes, pencil marks, small corrections, and the decision to keep going even when a piece is not perfect.":
+        "Aquarell entsteht in Schichten: helle Lasuren, Bleistiftstriche, kleine Korrekturen — und die Entscheidung, weiterzumachen, auch wenn ein Bild nicht perfekt ist.",
+    "Take a piece home.": "Nimm dir ein Stück mit nach Hause.",
+    "Original paintings, fine-art prints in several sizes, and digital downloads you can print yourself.":
+        "Original-Gemälde, hochwertige Drucke in mehreren Größen und digitale Downloads zum Selberdrucken.",
+    "Turn a place into a watercolour memory.": "Verwandle einen Ort in eine Aquarell-Erinnerung.",
+    "Request a custom painting from a travel photo, favourite street, house, facade, landscape, or meaningful place.":
+        "Frag ein individuelles Bild an — nach einem Reisefoto, einer Lieblingsstraße, einem Haus, einer Fassade oder einem Ort, der dir etwas bedeutet.",
+    # Announcement bar
+    "Announcement": "Hinweis",
+    "Have a look": "Ansehen",
 }

@@ -1,0 +1,27 @@
+{% load wagtailadmin_tags %}
+<section class="jl-welcome" aria-label="Your studio">
+    <div class="jl-status">
+        {% for s in status %}
+        <a class="jl-status-item jl-status--{{ s.tone }}" href="{{ s.url }}">
+            <span class="jl-status-label">{{ s.label }}</span>
+            <span class="jl-status-value"><i aria-hidden="true"></i>{{ s.value }}</span>
+            <span class="jl-status-action">{{ s.action }} →</span>
+        </a>
+        {% endfor %}
+        <a class="jl-status-item" href="{{ site_url }}" target="_blank" rel="noopener">
+            <span class="jl-status-label">Your website</span>
+            <span class="jl-status-value">See it as visitors do</span>
+            <span class="jl-status-action">Open in a new tab ↗</span>
+        </a>
+    </div>
+
+    <h2 class="jl-heading">What would you like to do?</h2>
+    <div class="jl-actions">
+        {% for a in actions %}
+        <a class="jl-action" href="{{ a.url }}">
+            <span class="jl-action-icon">{% icon name=a.icon %}</span>
+            <span><strong>{{ a.label }}</strong><small>{{ a.hint }}</small></span>
+        </a>
+        {% endfor %}
+    </div>
+</section>

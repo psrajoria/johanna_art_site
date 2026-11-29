@@ -3760,3 +3760,83 @@ html[data-theme="dark"] .mode-toggle .i-moon {
     color: var(--c-ink-3);
   }
 }
+
+/* ---------- Johanna's controls: announcement bar, fixed look, paused shop ----------- */
+
+.announce {
+  position: relative;
+  z-index: 60;
+  background: var(--announce-bg, var(--c-paper-2));
+  color: var(--announce-ink, var(--c-ink));
+  font-size: var(--step--1);
+  border-bottom: 1px solid var(--c-line);
+}
+.announce--highlight {
+  --announce-bg: var(--c-terracotta-deep);
+  --announce-ink: #fff;
+  border-bottom-color: transparent;
+}
+.announce--holiday {
+  --announce-bg: color-mix(in srgb, var(--c-sage) 30%, var(--c-paper));
+}
+.announce[hidden] {
+  display: none;
+}
+.announce-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0 auto;
+  padding: 0.55rem 2.6rem;
+  text-align: center;
+}
+.announce-inner a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.announce-close {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.announce-close:hover,
+.announce-close:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.look-fixed .mode-toggle,
+.look-fixed .appearance {
+  display: none;
+}
+
+.paused-note {
+  display: block;
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c-sage) 18%, var(--c-card));
+  color: var(--c-ink);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.home-free .section-head--center {
+  text-align: center;
+}
+.home-free-body > * + * {
+  margin-top: 1.2rem;
+}

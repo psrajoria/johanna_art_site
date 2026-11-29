@@ -1,0 +1,17 @@
+{% load i18n %}
+{% if testimonials %}
+<section class="section" id="kind-words">
+    <div class="shell">
+        <div class="section-head section-head--center" data-reveal>
+            {% trans "Kind words" as d_eyebrow %}{% trans "From people who took a painting home." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+        </div>
+        <div class="testimonial-grid" data-reveal-group>
+            {% for item in testimonials %}
+            <div data-reveal>{% include "includes/testimonial.html" with t=item.t text=item.text %}</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

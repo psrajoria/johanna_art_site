@@ -113,6 +113,7 @@
                 {% elif offers %}
                 <div class="offers">
                     <h2 class="offers-title">{% trans "Ways to take it home" %}</h2>
+                    {% if settings.shop.ShopSettings.shop_paused %}<p class="paused-note">{{ settings.shop.ShopSettings.pause_text }}</p>{% endif %}
                     {% for offer in offers %}
                     {% with ok=offer.purchasable %}
                     <div class="offer{% if not ok %} is-unavailable{% endif %}">
@@ -131,7 +132,7 @@
                             </div>
                         </div>
                         <div class="offer-price">{{ offer.price|euro }}</div>
-                        {% if ok %}
+                        {% if ok and not settings.shop.ShopSettings.shop_paused %}
                         <div class="offer-actions">
                             <form method="post" action="{% url 'shop:cart_add' offer.pk %}">
                                 {% csrf_token %}

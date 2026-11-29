@@ -142,3 +142,12 @@ def startswith(path, prefix):
     if not prefix or prefix in ("/", "/de/"):
         return False
     return path.startswith(prefix)
+
+
+@register.filter
+def first_n(items, n):
+    """`{{ artworks|first_n:value.how_many }}` - the first n items (n may be a string)."""
+    try:
+        return list(items)[: int(n)]
+    except (TypeError, ValueError):
+        return list(items)

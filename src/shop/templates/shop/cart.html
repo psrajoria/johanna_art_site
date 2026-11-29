@@ -68,7 +68,10 @@
                     {% if has_physical %}{% trans "Shipping is calculated at checkout, once you choose a country." %}{% else %}{% trans "Digital items need no shipping." %}{% endif %}
                 </p>
                 <p style="margin-top:1.2rem">
-                    {% if has_problem %}
+                    {% if settings.shop.ShopSettings.shop_paused %}
+                    <span class="paused-note">{{ settings.shop.ShopSettings.pause_text }}</span>
+                    <span class="btn btn--block is-disabled">{% trans "Checkout" %}</span>
+                    {% elif has_problem %}
                     <span class="btn btn--block is-disabled">{% trans "Checkout" %}</span>
                     {% else %}
                     <a class="btn btn--block" href="{% url 'shop:checkout' %}">{% trans "Checkout" %} <span class="arrow" aria-hidden="true">→</span></a>

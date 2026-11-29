@@ -1,0 +1,23 @@
+{% load i18n wagtailcore_tags wagtailimages_tags site_tags %}
+<section class="section section--tint" id="process">
+    <div class="shell split{% if value.image_side == 'right' %} split--reverse{% endif %}">
+        <div data-reveal>
+            {% if value.image %}
+            {% image value.image width-900 format-webp as process_img %}
+            <div class="photo-card">
+                <span class="tape tape--rose" aria-hidden="true"></span>
+                <img src="{{ process_img.url }}" width="{{ process_img.width }}" height="{{ process_img.height }}" alt="{{ value.image.title }}" loading="lazy">
+            </div>
+            {% else %}
+            <div class="quote-card"><p>{{ settings.home.SiteSettings|localized:"tagline" }}.</p></div>
+            {% endif %}
+        </div>
+
+        <div data-reveal>
+            {% trans "Process" as d_eyebrow %}{% trans "Soft layers, slow looking." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+            <div class="lede rich-text" style="margin-top:1rem">{% if value.text %}{{ value.text }}{% else %}<p>{% trans "Watercolour is built in layers: light washes, pencil marks, small corrections, and the decision to keep going even when a piece is not perfect." %}</p>{% endif %}</div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,15 @@
+{% load i18n %}
+<section class="section" id="commissions">
+    <div class="shell">
+        <div class="cta-band" data-reveal>
+            <div>
+                {% trans "Commissions" as d_eyebrow %}{% trans "Turn a place into a watercolour memory." as d_title %}
+                <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+                <h2 class="h2">{{ value.title|default:d_title }}</h2>
+                <div class="lede rich-text" style="margin-top:1rem">{% if value.text %}{{ value.text }}{% else %}<p>{% trans "Request a custom painting from a travel photo, favourite street, house, facade, landscape, or meaningful place." %}</p>{% endif %}</div>
+            </div>
+            {% trans "Request a commission" as d_button %}
+            <a class="btn" href="{% url 'contact:inquiry' %}?type=commission">{{ value.button_label|default:d_button }} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>

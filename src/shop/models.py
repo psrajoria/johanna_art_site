@@ -10,7 +10,7 @@ from django.utils import timezone, translation
 from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 
-from wagtail.admin.panels import FieldPanel, MultiFieldPanel
+from wagtail.admin.panels import FieldPanel, MultiFieldPanel, ObjectList, TabbedInterface
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.fields import RichTextField
 
@@ -26,6 +26,23 @@ def new_token():
 @register_setting(icon="form")
 class ShopSettings(BaseSiteSetting):
     """Payment details, notification address and shop rules."""
+
+    shop_paused = models.BooleanField(
+        "Pause the shop (holiday mode)",
+        default=False,
+        help_text=(
+            "Visitors can still look at everything and send messages, but nothing can be added "
+            "to the cart or bought until you untick this."
+        ),
+    )
+    pause_message = models.CharField(
+        "Message while paused", max_length=240, blank=True,
+        default="The shop is taking a little break. You can still look around and send me a message.",
+    )
+    pause_message_de = models.CharField(
+        "Message while paused (German)", max_length=240, blank=True,
+        default="Der Shop macht gerade eine kleine Pause. Du kannst dich trotzdem umsehen und mir schreiben.",
+    )
 
     notify_email = models.EmailField(
         "Order notification email",
@@ -146,48 +163,68 @@ class ShopSettings(BaseSiteSetting):
         ),
     )
 
-    panels = [
-        FieldPanel("notify_email"),
-        MultiFieldPanel(
-            [
-                FieldPanel("paypal_email"),
-                FieldPanel("paypal_me_handle"),
-            ],
-            heading="PayPal",
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("bank_account_holder"),
-                FieldPanel("bank_iban"),
-                FieldPanel("bank_bic"),
-                FieldPanel("bank_name"),
-            ],
-            heading="Bank transfer",
-        ),
-        FieldPanel("payment_instructions"),
-        FieldPanel("payment_instructions_de"),
-        FieldPanel("free_shipping_over"),
-        MultiFieldPanel(
-            [FieldPanel("commission_base_price"), FieldPanel("commission_price_per_100cm2")],
-            heading="Rough price on the commission form",
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("seller_name"),
-                FieldPanel("seller_address"),
-                FieldPanel("tax_number"),
-                FieldPanel("vat_id"),
-                FieldPanel("small_business_vat_exempt"),
-                FieldPanel("vat_rate"),
-            ],
-            heading="Business details (printed on invoices)",
-        ),
-        FieldPanel("digital_license"),
-        FieldPanel("digital_license_de"),
-    ]
+    edit_handler = TabbedInterface(
+        [
+            ObjectList(
+                [
+                    FieldPanel("notify_email"),
+                    MultiFieldPanel([FieldPanel("paypal_email"), FieldPanel("paypal_me_handle")], heading="PayPal"),
+                    MultiFieldPanel(
+                        [
+                            FieldPanel("bank_account_holder"),
+                            FieldPanel("bank_iban"),
+                            FieldPanel("bank_bic"),
+                            FieldPanel("bank_name"),
+                        ],
+                        heading="Bank transfer",
+                    ),
+                    FieldPanel("payment_instructions"),
+                    FieldPanel("payment_instructions_de"),
+                ],
+                heading="Getting paid",
+            ),
+            ObjectList(
+                [
+                    FieldPanel("free_shipping_over"),
+                    MultiFieldPanel(
+                        [FieldPanel("commission_base_price"), FieldPanel("commission_price_per_100cm2")],
+                        heading="Rough price on the commission form",
+                    ),
+                ],
+                heading="Shipping & prices",
+                help_text="Shipping prices per country zone are under Shop, Shipping prices.",
+            ),
+            ObjectList(
+                [
+                    FieldPanel("seller_name"),
+                    FieldPanel("seller_address"),
+                    FieldPanel("tax_number"),
+                    FieldPanel("vat_id"),
+                    FieldPanel("small_business_vat_exempt"),
+                    FieldPanel("vat_rate"),
+                ],
+                heading="Invoices & tax",
+            ),
+            ObjectList(
+                [FieldPanel("digital_license"), FieldPanel("digital_license_de")],
+                heading="Download licence",
+            ),
+            ObjectList(
+                [FieldPanel("shop_paused"), FieldPanel("pause_message"), FieldPanel("pause_message_de")],
+                heading="Holiday mode",
+            ),
+        ]
+    )
 
     class Meta:
         verbose_name = "Shop settings"
+
+    def pause_text(self):
+        from django.utils import translation
+
+        if translation.get_language() == "de" and self.pause_message_de:
+            return self.pause_message_de
+        return self.pause_message or "The shop is taking a little break."
 
     @property
     def has_placeholder_details(self):

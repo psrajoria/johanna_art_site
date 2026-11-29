@@ -19,9 +19,14 @@ The left menu has everything:
 | **Messages & commissions** | Everything visitors send you |
 | **Settings** | Shop settings (PayPal…) and Site settings (footer, social links) |
 
-Your **dashboard** (the first screen) shows what needs attention: orders waiting for
-payment, orders to ship, new messages, open commissions, and what's running low.
-Yellow ⚠️ boxes there tell you about things still to finish before launch.
+Your **dashboard** (the first screen) starts with a greeting and three status tiles:
+is the **shop open or paused**, is an **announcement** showing, and which **look** the site
+has. Click a tile to change it. Below are big shortcut buttons for everyday jobs (add an
+artwork, write a post, edit the homepage, orders, messages…).
+
+Further down it shows what needs attention: orders waiting for payment, orders to ship,
+new messages, open commissions, and what's running low. Yellow ⚠️ boxes tell you about
+things still to finish before launch.
 
 ---
 
@@ -116,8 +121,17 @@ For a commission or custom-size print request:
 
 ## Pages, menu, blog
 
-- **Edit any text:** Pages → click the page → change → Publish. The homepage has
-  fields for every section.
+- **Edit any text:** Pages → click the page → change → Publish.
+- **The homepage** (dashboard → *Edit the homepage*) has tabs:
+  - **Top of page** — the big headline, intro text, photo, the two button texts, and
+    whether the moving strip of place names is shown.
+  - **Sections** — everything below that, as a list of blocks. Click one to open it and
+    change its small label, heading, text or button text. **Drag the dots** to change the
+    order, use the **bin** to hide a section, and press **+** to add *Your own section*
+    (text, photos, a video, FAQs…) anywhere — e.g. "Exhibition in May".
+    Fields you leave **empty** show the standard text, which is already translated on the
+    German page. If you type your own text, translate the German homepage too.
+  - **Instagram picks** — the posts for the Instagram strip.
 - **Menu:** a page appears in the top menu when **"Show in menus"** is ticked
   (Promote tab). Drag pages in the tree to change the order.
 - **New page** (About, FAQ, …): Pages → Home → *Add child page* → **Standard page**.
@@ -143,8 +157,22 @@ For a commission or custom-size print request:
 for *Flat* items (prints, cards — charged once per order) and *Parcel* items
 (originals, framed — charged per piece).
 
-**Settings → Site settings** — tagline, footer text, contact email, Instagram/Pinterest
-links, and the image used when your site is shared.
+**Settings → Shop settings → Holiday mode** — tick **Pause the shop** before a holiday.
+Visitors can still look at everything and message you, but nothing can be bought, and
+they see your message (English and German) instead of the buy buttons. Untick it when
+you're back. The dashboard shows a reminder while the shop is paused.
+
+**Settings → Site settings** has tabs:
+- **Name & texts** — the name shown on the site, tagline, footer text, the place in the
+  copyright line, the newsletter box on/off, and your contact email.
+- **Look & feel** — how the site looks for new visitors (light, dark or follow their
+  device; which colour palette), and whether visitors may change it themselves.
+- **Announcement** — a thin bar at the top of every page, e.g. *"New autumn prints are
+  here"* or *"Studio holiday until 6 January"*. Message in English and German, an optional
+  link, a colour, and optional **Show from / Hide after** dates so it switches itself on
+  and off. Visitors can close it; a new message appears again for everyone.
+- **Social & Google** — Instagram/Pinterest/Facebook/YouTube links, the short description
+  Google shows for your site, and the image used when your site is shared.
 
 **Legal pages** (Impressum, Datenschutz, AGB, Shipping & returns) are created as
 **drafts with placeholders**. Fill in your real details, **have them checked**
@@ -156,7 +184,8 @@ links, and the image used when your site is shared.
 
 The little palette button in the header lets every visitor pick **Light / Dark / Auto**
 and one of five colour palettes (Atelier, Meadow, Harbour, Blossom, Dusk). It's
-remembered on their device. You don't need to do anything.
+remembered on their device. You choose what new visitors see first in
+**Site settings → Look & feel**, and you can switch the visitor buttons off there.
 
 ---
 

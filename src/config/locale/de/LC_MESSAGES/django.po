@@ -17,6 +17,9 @@ msgstr "Mit einer Anzahlung von %(deposit)s lege ich los. Die restlichen %(balan
 msgid "A few kind words mean the world to a small studio. Johanna reads every one."
 msgstr "Ein paar liebe Worte bedeuten einem kleinen Atelier die Welt. Johanna liest jedes einzelne."
 
+msgid "A growing collection of travel sketches, architecture, landscapes, and process studies — each artwork with its own place, memory, and story."
+msgstr "Eine wachsende Sammlung von Reiseskizzen, Architektur, Landschaften und Studien — jedes Bild mit seinem eigenen Ort, seiner Erinnerung und Geschichte."
+
 msgid "A growing sketchbook of travel-inspired watercolours, architecture studies and landscapes — most of them available as an original, a print or a digital download."
 msgstr "Ein wachsendes Skizzenbuch voller reiseinspirierter Aquarelle, Architekturstudien und Landschaften — die meisten als Original, Druck oder digitaler Download erhältlich."
 
@@ -25,6 +28,9 @@ msgstr "Ein Ort, ein Foto, eine Größe."
 
 msgid "A question, a custom print size, or a place you'd love to see painted? Tell me about it — I answer every message personally."
 msgstr "Eine Frage, eine individuelle Druckgröße oder ein Ort, den du gern gemalt sehen würdest? Erzähl mir davon — ich beantworte jede Nachricht persönlich."
+
+msgid "A sketchbook of places."
+msgstr "Ein Skizzenbuch voller Orte."
 
 msgid "About this artwork"
 msgstr "Über dieses Werk"
@@ -61,6 +67,9 @@ msgstr "Betrag"
 
 msgid "An account is optional — it just keeps your orders and details in one place."
 msgstr "Ein Konto ist optional — es hält deine Bestellungen und Angaben an einem Ort zusammen."
+
+msgid "Announcement"
+msgstr "Hinweis"
 
 msgid "Anything"
 msgstr "Alles"
@@ -392,6 +401,9 @@ msgstr "Griechenland"
 msgid "Harbour"
 msgstr "Hafen"
 
+msgid "Have a look"
+msgstr "Ansehen"
+
 msgid "Have an account?"
 msgstr "Du hast ein Konto?"
 
@@ -674,6 +686,9 @@ msgstr "Originalgemälde"
 msgid "Original paintings"
 msgstr "Original-Gemälde"
 
+msgid "Original paintings, fine-art prints in several sizes, and digital downloads you can print yourself."
+msgstr "Original-Gemälde, hochwertige Drucke in mehreren Größen und digitale Downloads zum Selberdrucken."
+
 msgid "Original reserved"
 msgstr "Original reserviert"
 
@@ -824,6 +839,9 @@ msgstr "Anfrage %(number)s"
 msgid "Request a commission"
 msgstr "Auftrag anfragen"
 
+msgid "Request a custom painting from a travel photo, favourite street, house, facade, landscape, or meaningful place."
+msgstr "Frag ein individuelles Bild an — nach einem Reisefoto, einer Lieblingsstraße, einem Haus, einer Fassade oder einem Ort, der dir etwas bedeutet."
+
 msgid "Request a new link"
 msgstr "Neuen Link anfordern"
 
@@ -926,6 +944,9 @@ msgstr "Slowakei"
 msgid "Slovenia"
 msgstr "Slowenien"
 
+msgid "Soft layers, slow looking."
+msgstr "Weiche Schichten, langsames Schauen."
+
 msgid "Sold"
 msgstr "Verkauft"
 
@@ -973,6 +994,9 @@ msgstr "Zum hellen Modus wechseln"
 
 msgid "Switzerland"
 msgstr "Schweiz"
+
+msgid "Take a piece home."
+msgstr "Nimm dir ein Stück mit nach Hause."
 
 msgid "Tell me when it is available again"
 msgstr "Sag mir Bescheid, wenn es wieder verfügbar ist"
@@ -1130,6 +1154,9 @@ msgstr "Reiseinspirierte Aquarelle und Skizzen von Johanna Lackner — Originale
 msgid "Try another filter, or look at everything."
 msgstr "Probiere einen anderen Filter oder schau dir alles an."
 
+msgid "Turn a place into a watercolour memory."
+msgstr "Verwandle einen Ort in eine Aquarell-Erinnerung."
+
 msgid "Unfortunately I can't take this one on."
 msgstr "Leider kann ich diesen Auftrag nicht übernehmen."
 
@@ -1153,6 +1180,9 @@ msgstr "Ansehen"
 
 msgid "Want another size?"
 msgstr "Andere Größe gewünscht?"
+
+msgid "Watercolour is built in layers: light washes, pencil marks, small corrections, and the decision to keep going even when a piece is not perfect."
+msgstr "Aquarell entsteht in Schichten: helle Lasuren, Bleistiftstriche, kleine Korrekturen — und die Entscheidung, weiterzumachen, auch wenn ein Bild nicht perfekt ist."
 
 msgid "Ways to take it home"
 msgstr "So nimmst du es mit nach Hause"

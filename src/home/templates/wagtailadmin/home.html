@@ -1,0 +1,2 @@
+{% extends "wagtailadmin/home.html" %}
+{% block branding_welcome %}{% now "G" as hour %}{% if hour|add:0 < 12 %}Good morning{% elif hour|add:0 < 18 %}Good afternoon{% else %}Good evening{% endif %}{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %}{% endblock %}

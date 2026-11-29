@@ -1,0 +1,31 @@
+{% load i18n wagtailcore_tags site_tags %}
+<section class="section" id="featured">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            {% trans "Featured works" as d_eyebrow %}{% trans "A sketchbook of places." as d_title %}
+            <div class="eyebrow">{{ value.eyebrow|default:d_eyebrow }}</div>
+            <h2 class="h2">{{ value.title|default:d_title }}</h2>
+            <div class="lede rich-text">{% if value.text %}{{ value.text }}{% else %}<p>{% trans "A growing collection of travel sketches, architecture, landscapes, and process studies — each artwork with its own place, memory, and story." %}</p>{% endif %}</div>
+        </div>
+
+        {% if featured_artworks %}
+        <div class="art-grid" data-reveal-group>
+            {% for artwork in featured_artworks|first_n:value.how_many %}
+            {% include "includes/artwork_card.html" with artwork=artwork %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">
+            <h3>{% trans "The first pieces are on their way." %}</h3>
+            <p class="muted">{% trans "Check back soon, or say hello in the meantime." %}</p>
+        </div>
+        {% endif %}
+
+        {% if gallery_page %}
+        <p class="btn-row" style="justify-content:center">
+            {% trans "See everything" as d_button %}
+            <a class="btn btn--ghost" href="{% pageurl gallery_page %}">{{ value.button_label|default:d_button }} <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+        {% endif %}
+    </div>
+</section>

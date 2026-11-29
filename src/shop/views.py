@@ -46,8 +46,19 @@ def cart_detail(request):
     )
 
 
+def _shop_paused(request):
+    """In holiday mode nothing can be bought; tell the visitor why. Returns True when paused."""
+    shop = shop_settings()
+    if shop and shop.shop_paused:
+        messages.info(request, shop.pause_text())
+        return True
+    return False
+
+
 @require_POST
 def cart_add(request, offer_id):
+    if _shop_paused(request):
+        return redirect(_safe_next(request) or "shop:cart")
     offer = get_object_or_404(
         Offer.objects.select_related("artwork"), pk=offer_id, is_active=True
     )
@@ -217,6 +228,8 @@ def _shipping_table(lines, shop):
 
 
 def checkout(request):
+    if _shop_paused(request):
+        return redirect("shop:cart")
     cart = Cart(request)
     lines = cart.lines()
     if not lines:
