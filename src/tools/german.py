@@ -73,6 +73,8 @@ GERMAN = {
     "Pages": "Seiten",
     "Enlarge image": "Bild vergrößern",
     "Click to enlarge": "Zum Vergrößern klicken",
+    "Move over the painting to look closer · click to enlarge": "Mit der Maus über das Bild fahren für Details · klicken zum Vergrößern",
+    "Hold your finger on the painting to look closer": "Finger auf dem Bild halten, um genauer hinzusehen",
     "Just keep layering": "Just keep layering",
     "The sketchbook map": "Die Skizzenbuch-Karte",
     "Where the paintings were made.": "Wo die Bilder entstanden sind.",

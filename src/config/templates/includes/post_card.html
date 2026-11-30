@@ -1,6 +1,6 @@
-{% load wagtailcore_tags wagtailimages_tags i18n %}
+{% load wagtailcore_tags wagtailimages_tags i18n site_tags %}
 <a class="post-card card" href="{% pageurl post %}" data-reveal>
-    <div class="post-card-image">
+    <div class="post-card-image{% if post.hero_image %} lqip{% endif %}"{% if post.hero_image %} style="--lqip: url({{ post.hero_image|lqip }})"{% endif %}>
         {% if post.hero_image %}
         {% image post.hero_image fill-720x480 format-webp as cover %}
         <img src="{{ cover.url }}" width="{{ cover.width }}" height="{{ cover.height }}" alt="" loading="lazy">

@@ -33,10 +33,10 @@
                 {% image page.main_image width-2200 format-webp as full_img %}
                 <div class="art-main" data-main-image>
                     <span class="tape" aria-hidden="true"></span>
-                    <button type="button" data-lightbox="{{ full_img.url }}" data-alt="{{ page.title }}" aria-label="{% trans 'Enlarge image' %}">
+                    <button type="button" class="lqip" style="--lqip: url({{ page.main_image|lqip }})" data-lightbox="{{ full_img.url }}" data-loupe data-alt="{{ page.title }}" aria-label="{% trans 'Enlarge image' %}">
                         <img src="{{ main_img.url }}" width="{{ main_img.width }}" height="{{ main_img.height }}" alt="{{ page.title }}" style="transition:opacity .2s">
                     </button>
-                    <span class="zoom-hint" aria-hidden="true">{% trans "Click to enlarge" %}</span>
+                    <span class="zoom-hint" aria-hidden="true"><span class="zoom-hint-hover">{% trans "Move over the painting to look closer · click to enlarge" %}</span><span class="zoom-hint-touch">{% trans "Hold your finger on the painting to look closer" %}</span></span>
                     <span class="signature" aria-hidden="true">Johanna Lackner</span>
                 </div>
 
