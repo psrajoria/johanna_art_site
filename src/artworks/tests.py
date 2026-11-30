@@ -70,3 +70,39 @@ class ArtworkPageFeatureTests(TestCase):
     def test_wall_preview_needs_a_size(self):
         self.assertContains(self.client.get(self.a.url), "data-wall-open")
         self.assertNotContains(self.client.get(self.b.url), "data-wall-open")
+
+
+class LookingCloserTests(TestCase):
+    """Blur-up placeholder, picture-to-page name and the magnifier hook on the artwork page."""
+
+    @staticmethod
+    def _image():
+        from io import BytesIO
+
+        from django.core.files.images import ImageFile
+        from PIL import Image as PILImage
+        from wagtail.images import get_image_model
+
+        buf = BytesIO()
+        PILImage.new("RGB", (400, 300), (180, 90, 60)).save(buf, "PNG")
+        return get_image_model().objects.create(title="t", file=ImageFile(buf, name="t.png"))
+
+    def test_placeholder_filter(self):
+        from home.templatetags.site_tags import lqip
+
+        uri = lqip(self._image())
+        self.assertTrue(uri.startswith("data:image/webp;base64,"))
+        self.assertLess(len(uri), 1000)
+        self.assertEqual(lqip(None), "")
+
+    def test_artwork_page_has_loupe_and_hints(self):
+        from django.utils import translation
+
+        translation.activate("en")
+        call_command("seed_site", verbosity=0)
+        art = make_artwork("Rooftops", "rooftops")
+        ArtworkPage.objects.filter(pk=art.pk).update(main_image=self._image())
+        html = self.client.get(art.url).content.decode()
+        self.assertIn("data-loupe", html)
+        self.assertIn("--lqip: url(data:image/webp", html)
+        self.assertIn("Hold your finger on the painting", html)

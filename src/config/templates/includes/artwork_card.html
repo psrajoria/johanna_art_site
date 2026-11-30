@@ -3,7 +3,7 @@
     <a class="art-card-link" href="{% pageurl artwork %}">
         <div class="art-frame">
             <span class="tape" aria-hidden="true"></span>
-            <div class="frame-inner"{% if artwork.palette_list %} style="--tone: {{ artwork.palette_list.0 }}"{% endif %}>
+            <div class="frame-inner{% if artwork.main_image %} lqip{% endif %}" style="{% if artwork.palette_list %}--tone: {{ artwork.palette_list.0 }};{% endif %}{% if artwork.main_image %} --lqip: url({{ artwork.main_image|lqip }}){% endif %}">
                 {% if artwork.main_image %}
                 {% image artwork.main_image fill-480x600 format-webp as small %}
                 {% image artwork.main_image fill-900x1125 format-webp as large %}

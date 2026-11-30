@@ -151,3 +151,28 @@ def first_n(items, n):
         return list(items)[: int(n)]
     except (TypeError, ValueError):
         return list(items)
+
+
+@register.filter
+def lqip(image):
+    """A tiny blurred copy of the photo as a data URI, shown while the real one loads.
+
+    `<div style="--lqip: url({{ artwork.main_image|lqip }})">`. Empty string if anything fails.
+    """
+    if not image:
+        return ""
+    import base64
+
+    from django.core.cache import cache
+
+    key = "lqip:%s:%s" % (image.pk, getattr(image, "file_hash", "") or image.file.name)
+    data = cache.get(key)
+    if data is None:
+        try:
+            rendition = image.get_rendition("max-20x20|format-webp|webpquality-60")
+            with rendition.file.open("rb") as fh:
+                data = "data:image/webp;base64," + base64.b64encode(fh.read()).decode("ascii")
+        except Exception:  # missing file, unreadable image: just show the plain background
+            data = ""
+        cache.set(key, data, 60 * 60 * 24 * 30)
+    return data

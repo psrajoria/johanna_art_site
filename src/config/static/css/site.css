@@ -3575,7 +3575,118 @@ html[data-theme="dark"] .mode-toggle .i-moon {
   navigation: auto;
 }
 
+/* ---------- Looking closer: blur-up placeholders, picture-to-page, magnifier ---------- */
+
+/* a soft blur of the photo's own colours sits behind it until the real image arrives */
+.lqip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.lqip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lqip) center / cover no-repeat;
+  filter: blur(16px) saturate(1.15);
+  transform: scale(1.2);
+}
+.art-main .lqip {
+  border-radius: 2px;
+}
+
+/* the clicked painting grows from its gallery card into the big picture */
+.art-main img {
+  view-transition-name: artwork;
+}
+::view-transition-group(artwork) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 10;
+}
+::view-transition-old(artwork),
+::view-transition-new(artwork) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+  animation: none;
+}
+::view-transition-new(artwork) {
+  animation: fade-in-quick 0.25s ease 0.05s both;
+}
+@keyframes hint-fade {
+  0%,
+  85% {
+    opacity: 0.9;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fade-in-quick {
+  from {
+    opacity: 0;
+  }
+}
+
+/* the magnifier: a round close-up that follows the pointer */
+.loupe {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: clamp(150px, 22vw, 240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--c-card);
+  box-shadow: 0 12px 34px rgb(30 22 16 / 0.35), inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  background-color: var(--c-paper-3);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.18s ease, scale 0.25s var(--ease);
+  will-change: transform;
+}
+.loupe.is-on {
+  opacity: 1;
+  scale: 1;
+}
+.art-main.is-looking button {
+  cursor: none;
+}
+.art-main.is-looking .zoom-hint {
+  opacity: 0;
+}
+.zoom-hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .zoom-hint-hover {
+    display: none;
+  }
+  .zoom-hint-touch {
+    display: inline;
+  }
+  .js .art-main .zoom-hint {
+    top: 22px;
+    bottom: auto;
+    left: 22px;
+    right: auto;
+    animation: hint-fade 6s ease 0.8s both;
+  }
+  .art-main [data-loupe] {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .art-main img {
+    view-transition-name: none;
+  }
   *,
   *::before,
   *::after {

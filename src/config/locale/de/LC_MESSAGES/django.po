@@ -416,6 +416,9 @@ msgstr "Hallo %(name)s — hier siehst du, wie es um deine Anfrage steht."
 msgid "High-resolution files to print at home or at your local print shop."
 msgstr "Hochauflösende Dateien zum Ausdrucken zu Hause oder im Copyshop."
 
+msgid "Hold your finger on the painting to look closer"
+msgstr "Finger auf dem Bild halten, um genauer hinzusehen"
+
 msgid "Home"
 msgstr "Startseite"
 
@@ -568,6 +571,9 @@ msgstr "Modus"
 
 msgid "More from this corner of the sketchbook."
 msgstr "Mehr aus dieser Ecke des Skizzenbuchs."
+
+msgid "Move over the painting to look closer · click to enlarge"
+msgstr "Mit der Maus über das Bild fahren für Details · klicken zum Vergrößern"
 
 msgid "Museum-quality paper in several sizes, or ask for your own size."
 msgstr "Museumsqualität auf Papier in mehreren Größen — oder frag nach deiner Wunschgröße."

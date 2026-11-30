@@ -319,6 +319,130 @@
     });
   });
 
+  /* ---- Picture-to-page: the clicked card's painting grows into the artwork page ---- */
+  // Only one element per page may carry the name, so it moves to the card that was clicked.
+  var named = null;
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest(".art-card-link");
+    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var img = link.querySelector(".frame-inner img");
+    if (!img) return;
+    document.querySelectorAll(".art-main img").forEach(function (m) { m.style.viewTransitionName = "none"; });
+    if (named) named.style.viewTransitionName = "";
+    img.style.viewTransitionName = "artwork";
+    named = img;
+  });
+  window.addEventListener("pageshow", function (e) {
+    // back from the artwork page via the browser cache: start clean
+    if (!e.persisted) return;
+    if (named) named.style.viewTransitionName = "";
+    named = null;
+    document.querySelectorAll(".art-main img").forEach(function (m) { m.style.viewTransitionName = ""; });
+  });
+
+  /* ---- Magnifier: a round close-up of the painting under the pointer or finger ---- */
+  var loupeTrigger = document.querySelector("[data-loupe]");
+  if (loupeTrigger) {
+    var loupeWrap = loupeTrigger.closest(".art-main");
+    var loupeImg = loupeTrigger.querySelector("img");
+    var lens = document.createElement("div");
+    lens.className = "loupe";
+    lens.setAttribute("aria-hidden", "true");
+    document.body.appendChild(lens);
+    var ZOOM = 2.6, looking = false, lensSrc = "", lensFrame = 0, lx = 0, ly = 0, lensTouch = false;
+    var holdTimer = 0, holdX = 0, holdY = 0, swallowClick = false;
+
+    var startLook = function (touch) {
+      var full = loupeTrigger.getAttribute("data-lightbox");
+      var key = full + "|" + loupeImg.currentSrc;
+      if (key !== lensSrc) {
+        lensSrc = key;
+        // the sharp version on top, the page image underneath until it arrives
+        lens.style.backgroundImage = 'url("' + full + '"), url("' + loupeImg.currentSrc + '")';
+      }
+      lensTouch = touch;
+      looking = true;
+      lens.classList.add("is-on");
+      loupeWrap.classList.add("is-looking");
+    };
+    var stopLook = function () {
+      looking = false;
+      lens.classList.remove("is-on");
+      loupeWrap.classList.remove("is-looking");
+    };
+    var moveLook = function (x, y) {
+      lx = x; ly = y;
+      if (lensFrame) return;
+      lensFrame = requestAnimationFrame(function () {
+        lensFrame = 0;
+        if (!looking) return;
+        var r = loupeImg.getBoundingClientRect();
+        var size = lens.offsetWidth;
+        var fx = (lx - r.left) / r.width, fy = (ly - r.top) / r.height;
+        if (!lensTouch && (fx < 0 || fx > 1 || fy < 0 || fy > 1)) { stopLook(); return; }
+        fx = Math.min(1, Math.max(0, fx));
+        fy = Math.min(1, Math.max(0, fy));
+        var bw = r.width * ZOOM, bh = r.height * ZOOM;
+        var lift = lensTouch ? size * 0.8 : 0;   // keep it above the finger
+        lens.style.backgroundSize = bw + "px " + bh + "px";
+        lens.style.backgroundPosition = (size / 2 - fx * bw) + "px " + (size / 2 - fy * bh) + "px";
+        lens.style.transform = "translate(" + (lx - size / 2) + "px, " + (ly - size / 2 - lift) + "px)";
+      });
+    };
+
+    // mouse / trackpad: the lens simply follows
+    loupeTrigger.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      if (!looking) startLook(false);
+      moveLook(e.clientX, e.clientY);
+    });
+    loupeTrigger.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") stopLook();
+    });
+    window.addEventListener("scroll", function () { if (looking && !lensTouch) stopLook(); }, { passive: true });
+
+    // touch: hold still for a moment, then slide the finger around
+    loupeTrigger.addEventListener("touchstart", function (e) {
+      swallowClick = false;               // a long press may never send its click: forget it here
+      if (e.touches.length !== 1) return;
+      holdX = e.touches[0].clientX;
+      holdY = e.touches[0].clientY;
+      holdTimer = setTimeout(function () {
+        holdTimer = 0;
+        swallowClick = true;
+        startLook(true);
+        moveLook(holdX, holdY);
+        if (navigator.vibrate) navigator.vibrate(8);
+      }, 320);
+    }, { passive: true });
+    loupeTrigger.addEventListener("touchmove", function (e) {
+      var t = e.touches[0];
+      if (looking) {
+        e.preventDefault();               // no page scroll while looking closer
+        moveLook(t.clientX, t.clientY);
+      } else if (holdTimer && Math.abs(t.clientX - holdX) + Math.abs(t.clientY - holdY) > 10) {
+        clearTimeout(holdTimer);          // it was a scroll, not a hold
+        holdTimer = 0;
+      }
+    }, { passive: false });
+    var endTouch = function () {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+      if (looking) stopLook();
+    };
+    loupeTrigger.addEventListener("touchend", endTouch);
+    loupeTrigger.addEventListener("touchcancel", endTouch);
+    loupeTrigger.addEventListener("contextmenu", function (e) {
+      if (looking || swallowClick) e.preventDefault();
+    });
+    // letting go after a close look should not also open the lightbox
+    loupeTrigger.addEventListener("click", function (e) {
+      if (!swallowClick) return;
+      swallowClick = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+  }
+
   /* ---- Checkout: live shipping cost ------------------------------------ */
   var table = document.getElementById("shipping-table");
   var countrySelect = document.querySelector("[data-country-select]");

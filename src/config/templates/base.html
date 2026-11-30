@@ -53,6 +53,25 @@
                 if (p && /^[a-z]+$/.test(p) && p !== "atelier") d.setAttribute("data-palette", p);
             } catch (e) {}
         })();
+        /* Coming back from an artwork: its gallery card is where the big picture shrinks back to. */
+        window.addEventListener("pagereveal", function (e) {
+            try {
+                var from = e.viewTransition && navigation.activation && navigation.activation.from;
+                if (!from) return;
+                var path = new URL(from.url).pathname;
+                var links = document.querySelectorAll(".art-card-link");
+                for (var i = 0; i < links.length; i++) {
+                    if (links[i].pathname !== path) continue;
+                    var img = links[i].querySelector(".frame-inner img");
+                    if (!img) return;
+                    img.classList.add("is-loaded");
+                    links[i].closest("[data-reveal]").classList.add("is-visible");
+                    img.style.viewTransitionName = "artwork";
+                    e.viewTransition.finished.finally(function () { img.style.viewTransitionName = ""; });
+                    return;
+                }
+            } catch (err) {}
+        });
     </script>
     <link rel="preload" href="{% static 'fonts/fraunces-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="{% static 'fonts/dm-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin />
